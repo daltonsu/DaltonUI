@@ -981,6 +981,11 @@ p {
   overflow: auto;
   scrollbar-width: thin;
 }
+.workspace-brand .brand img {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+}
 .workspace-brand .brand-dot {
   color: var(--theme-navigation-accent);
 }
