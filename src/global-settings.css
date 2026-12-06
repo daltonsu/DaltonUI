@@ -293,7 +293,7 @@
 .appearance-preview-nav strong {
   font-size: 25px;
   line-height: 1;
-  color: #fff;
+  color: var(--theme-navigation-text, #fff);
   margin-bottom: 16px;
 }
 .appearance-preview-nav strong span {

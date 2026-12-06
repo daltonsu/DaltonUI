@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "DaltUI React components and themes built on Ant Design",
+  "description": "DaltonUI React components and themes built on Ant Design",
   "license": "UNLICENSED",
   "main": "./dist/index.js",
   "module": "./dist/index.js",

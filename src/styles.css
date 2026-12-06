@@ -1,40 +1,37 @@
 @import "antd/dist/reset.css";
 :root {
-  --ui-layout: #f6f5f1;
-  --ui-canvas: #fcfcfa;
-  --ui-surface: #ffffff;
-  --ui-elevated: #ffffff;
-  --ui-subtle: #f8f9f6;
-  --ui-backdrop: #e4e8df;
-  --ui-text: #25352f;
-  --ui-secondary: #617069;
-  --ui-muted: #849181;
-  --ui-border: #e4e7e0;
-  --ui-border-strong: #cbd2ca;
-  --ui-on-accent: #ffffff;
-  --ui-success: #2c6a4b;
-  --ui-success-bg: #eaf3ec;
-  --ui-warning: #91600e;
-  --ui-warning-bg: #fcf3df;
-  --ui-error: #b43c3c;
-  --ui-error-bg: #fcecec;
-  --ui-info: #6a5686;
-  --ui-info-bg: #f0ebf6;
-  --theme-ink: #203c33;
-  --theme-primary: #b64c32;
-  --theme-navigation: #203c33;
-  --theme-navigation-accent: #d99670;
-  --theme-selected: #e9f0eb;
+  --ui-layout: #212830;
+  --ui-canvas: #252d36;
+  --ui-surface: #2a333d;
+  --ui-elevated: #303a46;
+  --ui-subtle: #28313a;
+  --ui-backdrop: #1e252d;
+  --ui-text: #c8d0da;
+  --ui-secondary: #a7b2bf;
+  --ui-muted: #98a4b3;
+  --ui-border: #3c4652;
+  --ui-border-strong: #536170;
+  --ui-on-accent: #212830;
+  --ui-success: #95bda6;
+  --ui-success-bg: #2c3c36;
+  --ui-warning: #cbb58b;
+  --ui-warning-bg: #3e382d;
+  --ui-error: #b88b88;
+  --ui-error-bg: #403237;
+  --ui-info: #b3a5cd;
+  --ui-info-bg: #383444;
+  --theme-ink: #adc0da;
+  --theme-primary: #8398b4;
+  --theme-navigation: #252d36;
+  --theme-navigation-accent: #adc0da;
+  --theme-navigation-text: #c8d0da;
+  --theme-selected: #303c4c;
   --theme-primary-soft: color-mix(
     in srgb,
     var(--theme-primary) 12%,
     var(--ui-surface)
   );
-  --theme-navigation-muted: color-mix(
-    in srgb,
-    var(--theme-navigation) 30%,
-    white
-  );
+  --theme-navigation-muted: #a7b2bf;
   --control-radius: 6px;
   --panel-radius: 10px;
   --site-header-height: 68px;
@@ -44,6 +41,7 @@
     "Microsoft YaHei", sans-serif;
   color: var(--ui-text);
   background: var(--ui-layout);
+  color-scheme: dark;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -212,7 +210,7 @@ p {
 }
 .entry:hover .entry-open {
   background: var(--theme-navigation);
-  color: #fff;
+  color: var(--theme-navigation-text, #fff);
 }
 .entry-caption {
   padding-top: 22px;
@@ -966,6 +964,9 @@ p {
 }
 .workspace-shell {
   --sidebar-width: 240px;
+}
+.workspace-shell,
+.workspace-mobile {
   --workspace-menu-item-height: 43px;
 }
 .workspace-sidebar {
@@ -985,6 +986,9 @@ p {
   flex: 0 0 32px;
   width: 32px;
   height: 32px;
+}
+[data-mode="dark"] .workspace-sidebar {
+  color: var(--theme-navigation-text);
 }
 .workspace-brand .brand-dot {
   color: var(--theme-navigation-accent);
@@ -1008,7 +1012,7 @@ p {
 }
 .workspace-sidebar .ant-menu-item-selected,
 .workspace-mobile .ant-menu-item-selected {
-  color: #fff !important;
+  color: var(--theme-navigation-text, #fff) !important;
 }
 .workspace-sidebar .ant-menu-item-selected .anticon {
   color: var(--theme-navigation-accent);
@@ -1094,7 +1098,7 @@ p {
   .ant-dropdown-menu
   .ant-dropdown-menu-item-active {
   background: #ffffff12;
-  color: #fff;
+  color: var(--theme-navigation-text, #fff);
 }
 .workspace-account-popup.ant-dropdown
   .ant-dropdown-menu
@@ -1115,6 +1119,22 @@ p {
   .ant-dropdown-menu-item.ant-dropdown-menu-item-danger.ant-dropdown-menu-item-active {
   color: #ffb4b0;
   background: #ff96911a;
+}
+[data-mode="dark"]
+  .workspace-account-popup.ant-dropdown
+  .ant-dropdown-menu
+  .ant-dropdown-menu-item.ant-dropdown-menu-item-danger {
+  color: var(--ui-error);
+}
+[data-mode="dark"]
+  .workspace-account-popup.ant-dropdown
+  .ant-dropdown-menu
+  .ant-dropdown-menu-item.ant-dropdown-menu-item-danger:hover,
+[data-mode="dark"]
+  .workspace-account-popup.ant-dropdown
+  .ant-dropdown-menu
+  .ant-dropdown-menu-item.ant-dropdown-menu-item-danger.ant-dropdown-menu-item-active {
+  background: var(--ui-error-bg);
 }
 .workspace-collapse {
   position: fixed;

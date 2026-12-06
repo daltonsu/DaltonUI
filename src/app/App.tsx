@@ -14,7 +14,7 @@ export default function App() {
   const { settingsOpen, pageScrollOffset } = usePreferences();
   useEffect(() => {
     window.scrollTo(0, 0);
-    if (pathname === "/") document.title = "DaltUI";
+    if (pathname === "/") document.title = "DaltonUI";
   }, [pathname]);
   return (
     <>

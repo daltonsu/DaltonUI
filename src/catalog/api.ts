@@ -170,7 +170,7 @@ Object.assign(api, {
     ["onChange", "(range: DateTimeRange) => void", "点击确定或清空范围时回调"],
     ["defaultOpen", "boolean = false", "初次渲染时展开范围面板"],
     ["timeZone", "string", "为今天和此刻指定 IANA 时区，默认使用浏览器时区"],
-    ["dateFormat", "DateFormat = DD/MM/YYYY", "日期显示与输入顺序"],
+    ["dateFormat", "DateFormat = YYYY/MM/DD", "日期显示与输入顺序"],
     ["weekStartsOn", "WeekStart = 1", "日历首列，0 代表周日"],
   ],
   tooltip: [

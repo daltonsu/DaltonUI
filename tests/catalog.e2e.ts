@@ -63,14 +63,14 @@ test("日期范围并入日期选择器，菜单与相邻导航顺序一致", as
     .first()
     .getByRole("cell", { name: "19", exact: true })
     .click();
-  await expect(range.locator("input").first()).toHaveValue("18/11/2026");
-  await expect(range.locator("input").nth(1)).toHaveValue("19/11/2026");
+  await expect(range.locator("input").first()).toHaveValue("2026/11/18");
+  await expect(range.locator("input").nth(1)).toHaveValue("2026/11/19");
   const quickRange = page.locator('[data-example="date-picker-4"]');
   await expect(quickRange.getByRole("heading")).toHaveText("快捷范围");
   await quickRange.locator("input").first().click();
   await popup.getByText("最近 7 天", { exact: true }).click();
-  await expect(quickRange.locator("input").first()).toHaveValue("13/11/2026");
-  await expect(quickRange.locator("input").nth(1)).toHaveValue("19/11/2026");
+  await expect(quickRange.locator("input").first()).toHaveValue("2026/11/13");
+  await expect(quickRange.locator("input").nth(1)).toHaveValue("2026/11/19");
   const adjacent = page.getByRole("navigation", { name: "相邻组件" });
   await adjacent.getByRole("link", { name: "时间选择器", exact: true }).click();
   await expect(page.locator(".page-title h1")).toContainText("时间选择器");
@@ -179,7 +179,7 @@ test.describe("日期时间选择器", () => {
     await panel.getByRole("button", { name: "下个月" }).click();
     await expect(panel.getByRole("grid", { name: "2026年12月" })).toBeVisible();
     await today.click();
-    await expect(startDate).toHaveValue("19/11/2026");
+    await expect(startDate).toHaveValue("2026/11/19");
     await expect(startTime).toBeFocused();
     await hours.getByRole("button", { name: "13", exact: true }).click();
     await expect(confirm).toBeDisabled();
@@ -191,7 +191,7 @@ test.describe("日期时间选择器", () => {
     await expect(endTime).toBeDisabled();
 
     await panel.locator('[data-day="2026-11-19"]').click();
-    await expect(endDate).toHaveValue("19/11/2026");
+    await expect(endDate).toHaveValue("2026/11/19");
     await expect(endTime).toBeFocused();
     await now.click();
     await expect(panel.getByRole("alert")).toHaveText(
@@ -222,7 +222,7 @@ test.describe("日期时间选择器", () => {
     await expect(panel).toBeHidden();
     await expect(
       page.getByRole("button", {
-        name: /19\/11\/2026 13:37.*19\/11\/2026 14:01/,
+        name: /2026\/11\/19 13:37.*2026\/11\/19 14:01/,
       }),
     ).toBeFocused();
   });
@@ -282,8 +282,8 @@ test.describe("日期时间选择器", () => {
     await expect(endTime).toHaveValue("10:45");
     await expect(panel.getByRole("alert")).toHaveCount(0);
     await confirm.click();
-    await expect(trigger).toContainText("19/11/2026 09:30");
-    await expect(trigger).toContainText("19/11/2026 10:45");
+    await expect(trigger).toContainText("2026/11/19 09:30");
+    await expect(trigger).toContainText("2026/11/19 10:45");
 
     await trigger.click();
     await hours.getByRole("button", { name: "08", exact: true }).click();
@@ -292,8 +292,8 @@ test.describe("日期时间选择器", () => {
     await minutes.getByRole("button", { name: "00", exact: true }).click();
     await expect(endTime).toHaveValue("10:00");
     await confirm.click();
-    await expect(trigger).toContainText("19/11/2026 08:30");
-    await expect(trigger).toContainText("19/11/2026 10:00");
+    await expect(trigger).toContainText("2026/11/19 08:30");
+    await expect(trigger).toContainText("2026/11/19 10:00");
   });
 
   test("空值提示完整，有值时可从框内叉号清空", async ({ page }) => {
@@ -313,7 +313,7 @@ test.describe("日期时间选择器", () => {
       await expect(startDate).toHaveAttribute("placeholder", "开始日期时间");
       await expect(endDate).toHaveAttribute("placeholder", "结束日期时间");
       await expect(clear).toHaveCount(0);
-      await startDate.fill("31/11/2026");
+      await startDate.fill("2026/11/31");
       await startDate.press("Enter");
       await expect(panel.getByRole("alert")).toBeVisible();
       await clear.focus();
@@ -324,11 +324,11 @@ test.describe("日期时间选择器", () => {
       await expect(clear).toHaveCount(0);
       await trigger.click();
       await expect(endDate).toBeDisabled();
-      await startDate.fill("18/11/2026");
+      await startDate.fill("2026/11/18");
       await startDate.press("Enter");
       await startTime.fill("09:30");
       await startTime.press("Enter");
-      await endDate.fill("19/11/2026");
+      await endDate.fill("2026/11/19");
       await endDate.press("Enter");
       await endTime.fill("10:45");
       await panel.getByRole("button", { name: "确定", exact: true }).click();
@@ -357,11 +357,11 @@ test.describe("日期时间选择器", () => {
     );
     const endDate = selection.getByRole("textbox", { name: "结束日期" });
     const endTime = selection.getByRole("textbox", { name: "结束时间" });
-    await startDate.fill("31/11/2026");
+    await startDate.fill("2026/11/31");
     await startDate.press("Enter");
     await expect(panel.getByRole("alert")).toContainText("请输入有效日期");
     await expect(startTime).toBeDisabled();
-    await startDate.fill("18/11/2026");
+    await startDate.fill("2026/11/18");
     await startDate.press("Enter");
     await panel.getByRole("button", { name: "此刻" }).click();
     await panel.getByRole("button", { name: "今天" }).click();
@@ -369,15 +369,15 @@ test.describe("日期时间选择器", () => {
     await endTime.press("Tab");
     await expect(panel).toBeVisible();
     await panel.getByRole("button", { name: "确定", exact: true }).click();
-    await expect(trigger).toContainText("18/11/2026 13:37");
-    await expect(trigger).toContainText("19/11/2026 15:00");
+    await expect(trigger).toContainText("2026/11/18 13:37");
+    await expect(trigger).toContainText("2026/11/19 15:00");
     await expect(panel).toBeHidden();
 
     for (const [field, text, formatted] of [
-      [endTime, "15:25", "19/11/2026 15:25"],
-      [startTime, "12:25", "18/11/2026 12:25"],
-      [endDate, "20/11/2026", "20/11/2026 15:25"],
-      [startDate, "19/11/2026", "19/11/2026 12:25"],
+      [endTime, "15:25", "2026/11/19 15:25"],
+      [startTime, "12:25", "2026/11/18 12:25"],
+      [endDate, "2026/11/20", "2026/11/20 15:25"],
+      [startDate, "2026/11/19", "2026/11/19 12:25"],
     ] as const) {
       await trigger.click();
       await expect(endDate).toBeEnabled();
@@ -398,9 +398,9 @@ test.describe("日期时间选择器", () => {
     await expect(startTime).toBeDisabled();
     await expect(endDate).toBeDisabled();
     await startDate.press("Escape");
-    await expect(trigger).toContainText("19/11/2026 12:25");
+    await expect(trigger).toContainText("2026/11/19 12:25");
     await trigger.click();
-    await startDate.fill("18/11/2026");
+    await startDate.fill("2026/11/18");
     await page
       .getByRole("button", { name: "清空时间范围", exact: true })
       .click();
@@ -505,25 +505,25 @@ test.describe("日期时间选择器", () => {
       expect(bounds.confirm.bottom).toBeLessThanOrEqual(bounds.main.bottom);
       await expect(confirm).toBeDisabled();
       const startDate = page.getByRole("textbox", { name: "开始日期" });
-      await startDate.fill("18/11/2026");
+      await startDate.fill("2026/11/18");
       await startDate.press("Enter");
       const startTime = page.getByRole("textbox", { name: "开始时间" });
       await startTime.fill("09:00");
       await startTime.press("Enter");
       const endDate = page.getByRole("textbox", { name: "结束日期" });
-      await endDate.fill("19/11/2026");
+      await endDate.fill("2026/11/19");
       await endDate.press("Enter");
       await endTime.fill("15:00");
       await confirm.click();
-      await expect(trigger).toContainText("19/11/2026 15:00");
+      await expect(trigger).toContainText("2026/11/19 15:00");
       await trigger.click();
       await endTime.fill("16:00");
       await endTime.press("Escape");
-      await expect(trigger).toContainText("19/11/2026 15:00");
+      await expect(trigger).toContainText("2026/11/19 15:00");
       await trigger.click();
       await endTime.fill("16:00");
       await confirm.click();
-      await expect(trigger).toContainText("19/11/2026 16:00");
+      await expect(trigger).toContainText("2026/11/19 16:00");
       await trigger.click();
       await page
         .getByRole("button", { name: "清空时间范围", exact: true })

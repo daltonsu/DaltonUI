@@ -415,7 +415,7 @@ export default function InputDemos({ id, variant: v }: DemoProps) {
               v === 0
                 ? [
                     {
-                      label: "DaltUI",
+                      label: "DaltonUI",
                       colors: [
                         preset.primary,
                         preset.navigation,

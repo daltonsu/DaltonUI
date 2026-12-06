@@ -52,7 +52,7 @@ export default function Catalog() {
   );
   useEffect(() => {
     if (component) setOpenKeys([component.group]);
-    document.title = `${id === "standards" ? "设计规范" : (component?.label ?? "未找到组件")} · DaltUI`;
+    document.title = `${id === "standards" ? "设计规范" : (component?.label ?? "未找到组件")} · DaltonUI`;
     setMobile(false);
   }, [id, component]);
   const copy = async (text: string) => {

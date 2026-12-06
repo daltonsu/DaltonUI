@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 export function Brand({ caption = "DESIGN SYSTEM" }: { caption?: string }) {
   return (
-    <Link to="/" className="brand" aria-label="DaltUI 首页">
+    <Link to="/" className="brand" aria-label="DaltonUI 首页">
       <img
         src={`${import.meta.env.BASE_URL}favicon.svg`}
         width="32"
@@ -10,7 +10,7 @@ export function Brand({ caption = "DESIGN SYSTEM" }: { caption?: string }) {
       />
       <span>
         <strong>
-          DaltUI<span className="brand-dot">.</span>
+          DaltonUI<span className="brand-dot">.</span>
         </strong>
         <small>{caption}</small>
       </span>

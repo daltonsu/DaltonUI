@@ -52,7 +52,7 @@ function WorkspaceShell() {
     (c) => c.status !== "archived" && c.followup <= demoDate,
   );
   useEffect(() => {
-    document.title = `${current} · DaltUI`;
+    document.title = `${current} · DaltonUI`;
     setMobile(false);
   }, [current, location.pathname]);
   useEffect(() => {
@@ -103,7 +103,7 @@ function WorkspaceShell() {
           body: {
             padding: 0,
             background: "var(--theme-navigation)",
-            color: "white",
+            color: "var(--theme-navigation-text)",
             display: "flex",
             flexDirection: "column",
           },

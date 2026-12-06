@@ -1,4 +1,4 @@
-# DaltUI · dalton-ui
+# DaltonUI · dalton-ui
 
 基于 React 19 和 Ant Design 6 的组件库，包名为 **`dalton-ui`**。提供基础组件、八组明暗主题和自定义日期时间范围选择器；仓库同时保留组件文档站与后台页面样例。
 
@@ -48,6 +48,10 @@ export default function App() {
 | `ThemeId`、`Preferences`、`DateTimeRange` 等            | TypeScript 类型                                    |
 
 `DaltUIProvider` 的 `preferences` 支持 `themeId`、`radius`、`reduceMotion`，以及自定义范围选择器的 `dateFormat`、`weekStartsOn`。可用主题为 `clay`、`forest`、`blue`、`violet` 及其 `-dark` 版本；圆角为 `2`、`6`、`12`。`theme` 接收 Ant Design ThemeConfig，覆盖 token 或单个组件配置时保留其他默认设置；`locale`、`componentSize` 等 ConfigProvider 属性透传，`className` / `style` 配置容器。
+
+四套 `-dark` 主题采用 Soft dark 配色：较浅的灰色背景、柔和的文字与边框，以及低饱和的橙、绿、蓝、紫点缀。组件、浮层、自定义日期范围选择器与展示站共享同一套主题。
+
+默认使用暗夜蓝（`blue-dark`）、6px 圆角、周一起始和年/月/日（`YYYY/MM/DD`），减少动画开关默认关闭。首次访问、偏好回退和“恢复默认”均采用这组设置；浏览器中已保存的有效偏好仍会优先使用。
 
 Provider 支持嵌套和同页多份独立主题。主题变量与背景限定在各自容器中；Provider 不读写 localStorage，不在 html、body 上设置全局主题，也不更改全局日期语言。偏好持久化与系统减少动画由宿主项目控制。基础日期组件的语言通过 `locale` 配置。
 

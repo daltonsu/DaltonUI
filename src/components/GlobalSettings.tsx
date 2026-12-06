@@ -108,7 +108,7 @@ export function GlobalSettings() {
         destroyOnHidden
         title={
           <span className="global-settings-title">
-            <span>DALTON STYLES</span>全局设置
+            <span>DaltonUI</span>全局设置
           </span>
         }
         extra={
@@ -148,7 +148,7 @@ export function GlobalSettings() {
                   {(["light", "dark"] as const).map((mode) => (
                     <Fragment key={mode}>
                       <div className="theme-mode-label">
-                        {mode === "light" ? "浅色主题" : "暗色主题"}
+                        {mode === "light" ? "浅色主题" : "柔和暗色 · Soft dark"}
                       </div>
                       {themePresets
                         .filter((item) => item.mode === mode)

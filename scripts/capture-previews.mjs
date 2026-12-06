@@ -1,12 +1,14 @@
 import { chromium } from "@playwright/test";
 import { existsSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
-const localChrome =
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const executablePath =
-  process.env.PLAYWRIGHT_CHROME_PATH ??
-  (existsSync(localChrome) ? localChrome : undefined);
+const localChrome = [
+  "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+].find(existsSync);
+const executablePath = process.env.PLAYWRIGHT_CHROME_PATH ?? localChrome;
 const requested = new Set(process.argv.slice(2));
+const darkOnly = requested.delete("--dark");
 const browser = await chromium.launch({ executablePath, headless: true });
 try {
   const page = await browser.newPage({
@@ -21,6 +23,7 @@ try {
     .locator('.theme-options input[type="radio"]')
     .evaluateAll((inputs) => inputs.map((input) => input.value));
   for (const theme of themes) {
+    if (darkOnly && !theme.endsWith("-dark")) continue;
     await page.goto("http://127.0.0.1:5173");
     await page.getByRole("button", { name: "打开全局设置" }).click();
     await page.locator(`.theme-options input[value="${theme}"]`).check();

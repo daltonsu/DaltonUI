@@ -138,7 +138,7 @@ export default function GeneralDemos({ id, variant: v }: DemoProps) {
         <Space wrap>
           <Button
             icon={<DownloadOutlined aria-hidden="true" />}
-            onClick={() => downloadText("dalton-styles.txt", "DaltUI")}
+            onClick={() => downloadText("dalton-styles.txt", "DaltonUI")}
           >
             下载
           </Button>
@@ -306,7 +306,7 @@ export default function GeneralDemos({ id, variant: v }: DemoProps) {
               style={{
                 background: "var(--theme-navigation)",
                 padding: 24,
-                color: "white",
+                color: "var(--theme-navigation-text)",
               }}
             >
               导航

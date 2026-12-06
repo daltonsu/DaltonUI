@@ -14,11 +14,11 @@ import {
 
 describe("library consumer contract", () => {
   it("normalizes missing or invalid preferences before creating a theme", () => {
-    expect(createDaltTheme().token?.colorPrimary).toBe("#b64c32");
+    expect(createDaltTheme().token?.colorPrimary).toBe("#97afd0");
     const normalized = normalizePreferences({ themeId: "missing", radius: 99 });
     expect(normalized).toEqual(defaultPreferences);
     const dark = createDaltTheme({ themeId: "blue-dark", reduceMotion: true });
-    expect(dark.token?.colorBgContainer).toBe("#20262e");
+    expect(dark.token?.colorBgContainer).toBe("#2a333d");
     expect(dark.token?.motionDurationMid).toBe("0s");
   });
 
@@ -30,6 +30,7 @@ describe("library consumer contract", () => {
     }
     const html = renderToStaticMarkup(
       createElement(DaltUIProvider, {
+        preferences: { themeId: "clay" },
         theme: {
           token: { colorPrimary: "#123456" },
           components: { Button: { borderRadius: 20 } },
@@ -67,7 +68,7 @@ describe("library consumer contract", () => {
     );
     expect(light).toContain("--theme-primary:#2c6a4b");
     expect(light).toContain("2026/12/06");
-    expect(dark).toContain("--theme-primary:#7a98cf");
+    expect(dark).toContain("--theme-primary:#8398b4");
     expect(dark).toContain("12/06/2026");
   });
 

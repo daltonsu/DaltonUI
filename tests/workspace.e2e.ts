@@ -208,7 +208,7 @@ test("首页零三入口只展示侧栏，支持菜单、折叠及返回", async
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBe(true);
-    await sidebar.getByRole("link", { name: "DaltUI 首页" }).click();
+    await sidebar.getByRole("link", { name: "DaltonUI 首页" }).click();
     await expect(entry).toBeVisible();
   }
   expect(errors).toEqual([]);
@@ -233,7 +233,7 @@ for (const width of [1440, 390]) {
     ).toBeVisible();
     await expect(menu.getByRole("menuitem", { name: "退出登录" })).toHaveCSS(
       "color",
-      "rgb(255, 150, 145)",
+      "rgb(184, 139, 136)",
     );
     const menuBox = (await menu.boundingBox())!;
     const accountBox = (await account.boundingBox())!;

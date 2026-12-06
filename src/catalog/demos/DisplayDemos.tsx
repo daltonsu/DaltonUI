@@ -349,9 +349,9 @@ export default function DisplayDemos({ id, variant: v }: DemoProps) {
                 background: [
                   "var(--theme-primary)",
                   "var(--theme-navigation)",
-                  "#6a5686",
+                  "var(--ui-info)",
                 ][i % 3],
-                color: i % 3 === 0 ? "var(--ui-on-accent)" : undefined,
+                color: i % 3 !== 1 ? "var(--ui-on-accent)" : undefined,
               }}
             >
               {x}
@@ -505,9 +505,12 @@ export default function DisplayDemos({ id, variant: v }: DemoProps) {
                     background: [
                       "var(--theme-navigation)",
                       "var(--theme-primary)",
-                      "#6a5686",
+                      "var(--ui-info)",
                     ][i],
-                    color: i === 1 ? "var(--ui-on-accent)" : undefined,
+                    color:
+                      i === 0
+                        ? "var(--theme-navigation-text)"
+                        : "var(--ui-on-accent)",
                   }}
                 >
                   内容 {i + 1}
@@ -574,7 +577,7 @@ export default function DisplayDemos({ id, variant: v }: DemoProps) {
               onChange={(e) => setText(e.target.value)}
             />
           )}
-          <Watermark content={text || "DaltUI"}>
+          <Watermark content={text || "DaltonUI"}>
             <div
               style={{
                 height: 180,

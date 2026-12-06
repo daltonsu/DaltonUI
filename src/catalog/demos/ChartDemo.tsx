@@ -234,11 +234,35 @@ export default function ChartDemo({ id, variant: v }: DemoProps) {
     case "scatter-chart":
       chart = (
         <ScatterChart margin={{ right: 24 }}>
-          <CartesianGrid strokeDasharray="3 3" />
-          <XAxis dataKey="客户" type="number" name="客户规模" unit="人" />
-          <YAxis dataKey="合作" type="number" name="合作金额" unit="万" />
+          <CartesianGrid
+            strokeDasharray="3 3"
+            {...(preset.mode === "dark" && { stroke: appearance.border })}
+          />
+          <XAxis
+            dataKey="客户"
+            type="number"
+            name="客户规模"
+            unit="人"
+            {...(preset.mode === "dark" && {
+              stroke: appearance.secondary,
+              tick: { fill: appearance.secondary },
+            })}
+          />
+          <YAxis
+            dataKey="合作"
+            type="number"
+            name="合作金额"
+            unit="万"
+            {...(preset.mode === "dark" && {
+              stroke: appearance.secondary,
+              tick: { fill: appearance.secondary },
+            })}
+          />
           {v === 1 && <ZAxis dataKey="潜在" range={[80, 500]} />}
-          <Tooltip cursor={{ strokeDasharray: "3 3" }} />
+          <Tooltip
+            {...(preset.mode === "dark" && tooltipProps)}
+            cursor={{ strokeDasharray: "3 3" }}
+          />
           <Scatter name="客户" data={chartData} fill={colors[0]} />
         </ScatterChart>
       );

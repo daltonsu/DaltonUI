@@ -30,7 +30,7 @@ export default function Home() {
     <div className="home">
       <main className="home-main">
         <div className="home-intro">
-          <span className="eyebrow">DALTON STYLES</span>
+          <span className="eyebrow">DaltonUI</span>
           <h1>组件与页面</h1>
           <p>从一个组件，到完整的工作界面。</p>
         </div>

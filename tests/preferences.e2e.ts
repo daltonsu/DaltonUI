@@ -190,8 +190,8 @@ test("主题按明暗分为两行，实时切换保留输入且弹窗跟随暗�
   await page.goto("/#/examples/settings");
   await page.getByRole("button", { name: "调整全局外观" }).click();
   await page.getByRole("button", { name: "恢复默认" }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-mode", "light");
-  await expect(page.getByRole("radio", { name: /陶土橙/ })).toBeChecked();
+  await expect(page.locator("html")).toHaveAttribute("data-mode", "dark");
+  await expect(page.getByRole("radio", { name: /暗夜蓝/ })).toBeChecked();
 });
 
 test("设置分层展开、原位收起，外观跨页面与刷新保留", async ({ page }) => {
@@ -265,7 +265,7 @@ test("设置分层展开、原位收起，外观跨页面与刷新保留", async
   );
   await page.getByRole("button", { name: "调整全局外观" }).click();
   await page.getByRole("button", { name: "恢复默认" }).click();
-  await expect(page.getByRole("radio", { name: /陶土橙/ })).toBeChecked();
+  await expect(page.getByRole("radio", { name: /暗夜蓝/ })).toBeChecked();
   await close.click();
   await expect(dialog).toBeHidden();
   await expect(
@@ -273,7 +273,7 @@ test("设置分层展开、原位收起，外观跨页面与刷新保留", async
   ).toBeFocused();
   await expect(page.locator(".workspace-sidebar")).toHaveCSS(
     "background-color",
-    "rgb(32, 60, 51)",
+    "rgb(37, 45, 54)",
   );
   expect(
     await page.evaluate(() =>
@@ -347,7 +347,7 @@ test("损坏偏好回退，系统减少动画与存储失败得到正确处理",
     preferencesKey,
   );
   await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "clay");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "blue-dark");
   await expect(page.locator("html")).toHaveAttribute(
     "data-reduced-motion",
     "true",
@@ -359,14 +359,14 @@ test("损坏偏好回退，系统减少动画与存储失败得到正确处理",
   ).toHaveText("周一");
   await expect(
     page.getByRole("combobox", { name: "日期显示顺序" }).locator(".."),
-  ).toHaveText("日/月/年 · 19/11/2026");
+  ).toHaveText("年/月/日 · 2026/11/19");
   await page.getByRole("button", { name: "收起全局设置" }).click();
   await page.evaluate(
     (key) => localStorage.setItem(key, "{broken"),
     preferencesKey,
   );
   await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "clay");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "blue-dark");
   await page.addInitScript(() => {
     const set = Storage.prototype.setItem;
     Storage.prototype.setItem = function (key, value) {
@@ -441,9 +441,9 @@ test("日期顺序和每周起始日全局生效，刷新保留并可重置", as
   await expect(dateOrder.locator("..")).toHaveText("月/日/年 · 11/19/2026");
   await page.getByRole("button", { name: "恢复默认" }).click();
   await expect(weekStart.locator("..")).toHaveText("周一");
-  await expect(dateOrder.locator("..")).toHaveText("日/月/年 · 19/11/2026");
+  await expect(dateOrder.locator("..")).toHaveText("年/月/日 · 2026/11/19");
   await page.getByRole("button", { name: "收起全局设置" }).click();
-  await expect(demoDate).toHaveText("16/11/2026");
+  await expect(demoDate).toHaveText("2026/11/16");
   await page.goto("/#/components/calendar");
   await expect(
     page.locator(".ant-picker-calendar thead th").first(),

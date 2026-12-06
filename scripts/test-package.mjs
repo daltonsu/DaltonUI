@@ -160,15 +160,15 @@ try {
   await input.fill("保留输入状态");
   await toggle.click();
   await page.mouse.move(0, 0);
-  await expect(toggle).toHaveCSS("background-color", "rgb(122, 152, 207)");
+  await expect(toggle).toHaveCSS("background-color", "rgb(131, 152, 180)");
   await expect(input).toHaveValue("保留输入状态");
   await expect(page.locator(".dtr-selection")).toHaveCSS(
     "background-color",
-    "rgb(32, 38, 46)",
+    "rgb(42, 51, 61)",
   );
   await expect(page.locator(".daltui").first()).toHaveCSS(
     "background-color",
-    "rgb(19, 23, 28)",
+    "rgb(33, 40, 48)",
   );
   await expect(
     page.getByRole("button", { name: "独立主题", exact: true }),
