@@ -18,7 +18,7 @@ import {
   Switch,
   Tooltip,
   Tour,
-} from "antd";
+} from "dalton-ui";
 import {
   InfoCircleOutlined,
   PlusOutlined,

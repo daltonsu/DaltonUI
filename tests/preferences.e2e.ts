@@ -5,7 +5,7 @@ import {
   createTheme,
   defaultPreferences,
   themePresets,
-} from "../src/app/theme";
+} from "../src/lib/theme";
 
 const preferencesKey = "dalton-styles:preferences:v1";
 const rgb = (hex: string) =>

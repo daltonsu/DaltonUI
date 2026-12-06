@@ -25,7 +25,7 @@ import {
   Tree,
   Typography,
   Watermark,
-} from "antd";
+} from "dalton-ui";
 import {
   EditOutlined,
   EllipsisOutlined,
@@ -35,7 +35,7 @@ import {
 } from "@ant-design/icons";
 import { landscape, Output, rows, treeData, type DemoProps } from "./shared";
 import { usePreferences } from "../../app/Preferences";
-import { formatDate } from "../../domain/date";
+import { formatDate } from "../../lib/date";
 const columns = [
   { title: "客户", dataIndex: "name", key: "name" },
   {
@@ -574,7 +574,7 @@ export default function DisplayDemos({ id, variant: v }: DemoProps) {
               onChange={(e) => setText(e.target.value)}
             />
           )}
-          <Watermark content={text || "Dalton Styles"}>
+          <Watermark content={text || "DaltUI"}>
             <div
               style={{
                 height: 180,

@@ -8,20 +8,23 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { ConfigProvider, theme as antTheme, type ThemeConfig } from "antd";
+import { DaltUIProvider, type ThemeConfig } from "dalton-ui";
 import zhCN from "antd/es/locale/zh_CN";
 import dayjs from "dayjs";
 import chineseDayjsLocale from "dayjs/locale/zh-cn";
-import { weekStarts } from "../domain/date";
+import { weekStarts } from "../lib/date";
 import {
   createTheme,
+  createThemeVariables,
   appearancePalettes,
   defaultPreferences,
   normalizePreferences,
-  preferencesKey,
   themePresets,
   type Preferences,
-} from "./theme";
+} from "../lib/theme";
+
+// Preserve existing documentation-site preferences when upgrading the project.
+const preferencesKey = "dalton-styles:preferences:v1";
 
 // Give Ant Design a distinct Day.js locale for each week start so mounted
 // pickers update through ConfigProvider without changing the global locale.
@@ -112,28 +115,9 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     () => createTheme(preferences, reducedMotion),
     [preferences, reducedMotion],
   );
-  const tokens = useMemo(
-    () => antTheme.getDesignToken(activeTheme),
-    [activeTheme],
-  );
   useLayoutEffect(() => {
     const root = document.documentElement;
-    const variables = {
-      "--theme-primary": tokens.colorPrimary,
-      "--theme-navigation": preset.navigation,
-      "--theme-navigation-accent": preset.navigationAccent,
-      "--theme-selected": preset.selected,
-      "--theme-ink":
-        preset.mode === "dark" ? preset.navigationAccent : preset.navigation,
-      ...Object.fromEntries(
-        Object.entries(appearance).map(([key, value]) => [
-          `--ui-${key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}`,
-          value,
-        ]),
-      ),
-      "--control-radius": `${preferences.radius}px`,
-      "--panel-radius": `${preferences.radius + 4}px`,
-    };
+    const variables = createThemeVariables(preferences, activeTheme);
     Object.entries(variables).forEach(([key, value]) =>
       root.style.setProperty(key, value),
     );
@@ -141,7 +125,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     root.dataset.mode = preset.mode;
     root.style.colorScheme = preset.mode;
     root.dataset.reducedMotion = String(reducedMotion);
-  }, [preset, appearance, tokens, preferences.radius, reducedMotion]);
+  }, [preset, preferences, activeTheme, reducedMotion]);
   return (
     <PreferencesContext.Provider
       value={{
@@ -171,13 +155,14 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
         resetPreferences: () => setPreferences({ ...defaultPreferences }),
       }}
     >
-      <ConfigProvider
+      <DaltUIProvider
+        preferences={{ ...preferences, reduceMotion: reducedMotion }}
         button={{ autoInsertSpace: false }}
         theme={activeTheme}
         locale={locale}
       >
         {children}
-      </ConfigProvider>
+      </DaltUIProvider>
     </PreferencesContext.Provider>
   );
 }

@@ -1,0 +1,14 @@
+.daltui {
+  background-color: var(--ui-layout);
+  color: var(--ui-text);
+  font-family: var(--daltui-font-family);
+  font-size: 14px;
+}
+
+/* Scope the reset to our custom control; host pages keep their own styles. */
+.dtr,
+.dtr *,
+.dtr *::before,
+.dtr *::after {
+  box-sizing: border-box;
+}

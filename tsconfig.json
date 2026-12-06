@@ -4,6 +4,7 @@
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "module": "ESNext",
     "moduleResolution": "bundler",
+    "paths": { "dalton-ui": ["./src/lib/index.ts"] },
     "jsx": "react-jsx",
     "strict": true,
     "skipLibCheck": true,

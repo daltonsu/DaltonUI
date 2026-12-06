@@ -1,4 +1,4 @@
-import { useId, useLayoutEffect, useRef, useState } from "react";
+import { useContext, useId, useLayoutEffect, useRef, useState } from "react";
 import type { FocusEvent, KeyboardEvent } from "react";
 import {
   CalendarOutlined,
@@ -12,13 +12,14 @@ import {
   weekdays,
   type DateFormat,
   type WeekStart,
-} from "../domain/date";
+} from "./date.js";
 import "./DateTimeRangePicker.css";
+import { DaltUIContext } from "./context.js";
 
 /** Local date and time strings in YYYY-MM-DDTHH:mm format. Empty means unbounded. */
 export type DateTimeRange = { from: string; to: string };
 
-type Props = {
+export type DateTimeRangePickerProps = {
   value: DateTimeRange;
   onChange: (range: DateTimeRange) => void;
   defaultOpen?: boolean;
@@ -311,9 +312,12 @@ export function DateTimeRangePicker({
   onChange,
   defaultOpen = false,
   timeZone,
-  dateFormat = "DD/MM/YYYY",
-  weekStartsOn = 1,
-}: Props) {
+  dateFormat: dateFormatProp,
+  weekStartsOn: weekStartsOnProp,
+}: DateTimeRangePickerProps) {
+  const preferences = useContext(DaltUIContext);
+  const dateFormat = dateFormatProp ?? preferences.dateFormat;
+  const weekStartsOn = weekStartsOnProp ?? preferences.weekStartsOn;
   const [open, setOpen] = useState(defaultOpen);
   const [active, setActive] = useState<Endpoint>("from");
   const [draft, setDraft] = useState(() => draftFrom(value));

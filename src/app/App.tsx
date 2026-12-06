@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, type CSSProperties } from "react";
 import { Link, Navigate, Route, Routes, useLocation } from "react-router-dom";
-import { Result, Spin } from "antd";
+import { Result, Spin } from "dalton-ui";
 import Home from "../pages/Home";
 import { GlobalSettings } from "../components/GlobalSettings";
 import { usePreferences } from "./Preferences";
@@ -14,7 +14,7 @@ export default function App() {
   const { settingsOpen, pageScrollOffset } = usePreferences();
   useEffect(() => {
     window.scrollTo(0, 0);
-    if (pathname === "/") document.title = "Dalton Styles";
+    if (pathname === "/") document.title = "DaltUI";
   }, [pathname]);
   return (
     <>

@@ -1,5 +1,14 @@
 import { useState } from "react";
-import { Alert, App, Avatar, Badge, Button, Empty, Select, Tag } from "antd";
+import {
+  Alert,
+  App,
+  Avatar,
+  Badge,
+  Button,
+  Empty,
+  Select,
+  Tag,
+} from "dalton-ui";
 import { useWorkspace } from "../domain/Store";
 import { money, owners, stages } from "../domain/model";
 import { usePreferences } from "../app/Preferences";

@@ -1,11 +1,11 @@
-import { App, Button, Card, Select } from "antd";
+import { App, Button, Card, Select } from "dalton-ui";
 import { DownloadOutlined, ReloadOutlined } from "@ant-design/icons";
 import { Link } from "react-router-dom";
 import { useWorkspace } from "../domain/Store";
 import { customersCsv, demoDate } from "../domain/model";
 import { downloadText } from "../catalog/demos/shared";
 import { usePreferences } from "../app/Preferences";
-import { formatDate } from "../domain/date";
+import { formatDate } from "../lib/date";
 export default function Settings() {
   const { data, setData, reset } = useWorkspace();
   const { modal, message } = App.useApp();

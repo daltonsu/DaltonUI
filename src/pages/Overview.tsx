@@ -7,7 +7,7 @@ import {
   Tag,
   App,
   Empty,
-} from "antd";
+} from "dalton-ui";
 import { ArrowRightOutlined } from "@ant-design/icons";
 import {
   BarChart,
@@ -25,7 +25,7 @@ import { useWorkspace } from "../domain/Store";
 import { demoDate, sources, stages, statuses, money } from "../domain/model";
 import { Metrics } from "../components/Metrics";
 import { usePreferences } from "../app/Preferences";
-import { formatDate } from "../domain/date";
+import { formatDate } from "../lib/date";
 export default function Overview() {
   const {
     preset,

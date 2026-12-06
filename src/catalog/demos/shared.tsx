@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Button, Tooltip } from "antd";
+import { Button, Tooltip } from "dalton-ui";
 import type { ReactNode } from "react";
 export interface DemoProps {
   id: string;

@@ -8,7 +8,7 @@ import {
   type SetStateAction,
   type ReactNode,
 } from "react";
-import { App } from "antd";
+import { App } from "dalton-ui";
 import { initialState, validState, type DataState } from "./model";
 const KEY = "dalton-styles:workspace:v1";
 const Context = createContext<{

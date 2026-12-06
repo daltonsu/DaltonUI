@@ -1,4 +1,4 @@
-import { App, Button, Card, Table, theme } from "antd";
+import { App, Button, Card, Table, theme } from "dalton-ui";
 import { DownloadOutlined } from "@ant-design/icons";
 import { usePreferences } from "../app/Preferences";
 import { downloadText } from "../catalog/demos/shared";

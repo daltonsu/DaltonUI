@@ -21,7 +21,7 @@ import {
   Transfer,
   TreeSelect,
   Upload,
-} from "antd";
+} from "dalton-ui";
 import {
   UploadOutlined,
   SearchOutlined,
@@ -31,10 +31,7 @@ import dayjs from "dayjs";
 import type { DefaultOptionType } from "antd/es/select";
 import { cities, options, Output, treeData, type DemoProps } from "./shared";
 import { usePreferences } from "../../app/Preferences";
-import {
-  DateTimeRangePicker,
-  type DateTimeRange,
-} from "../../components/DateTimeRangePicker";
+import { DateTimeRangePicker, type DateTimeRange } from "dalton-ui";
 
 function DateTimeRangeDemo() {
   const [range, setRange] = useState<DateTimeRange>({ from: "", to: "" });
@@ -418,7 +415,7 @@ export default function InputDemos({ id, variant: v }: DemoProps) {
               v === 0
                 ? [
                     {
-                      label: "Dalton Styles",
+                      label: "DaltUI",
                       colors: [
                         preset.primary,
                         preset.navigation,

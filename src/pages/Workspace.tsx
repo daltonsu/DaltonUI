@@ -10,7 +10,7 @@ import {
   Modal,
   Result,
   Spin,
-} from "antd";
+} from "dalton-ui";
 import { BellOutlined, SearchOutlined, TeamOutlined } from "@ant-design/icons";
 import {
   Link,
@@ -28,7 +28,7 @@ import { SiteHeader } from "../components/SiteHeader";
 import { WorkspaceProvider, useWorkspace } from "../domain/Store";
 import { demoDate } from "../domain/model";
 import { usePreferences } from "../app/Preferences";
-import { formatDate } from "../domain/date";
+import { formatDate } from "../lib/date";
 const Overview = lazy(() => import("./Overview"));
 const Customers = lazy(() => import("./Customers"));
 const Pipeline = lazy(() => import("./Pipeline"));
@@ -52,7 +52,7 @@ function WorkspaceShell() {
     (c) => c.status !== "archived" && c.followup <= demoDate,
   );
   useEffect(() => {
-    document.title = `${current} · Dalton Styles`;
+    document.title = `${current} · DaltUI`;
     setMobile(false);
   }, [current, location.pathname]);
   useEffect(() => {

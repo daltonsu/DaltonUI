@@ -1,10 +1,11 @@
 import { existsSync } from "node:fs";
 import { defineConfig } from "@playwright/test";
-const localChrome =
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const executablePath =
-  process.env.PLAYWRIGHT_CHROME_PATH ??
-  (existsSync(localChrome) ? localChrome : undefined);
+const localChrome = [
+  "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+].find(existsSync);
+const executablePath = process.env.PLAYWRIGHT_CHROME_PATH ?? localChrome;
 export default defineConfig({
   testDir: "./tests",
   testMatch: "**/*.e2e.ts",

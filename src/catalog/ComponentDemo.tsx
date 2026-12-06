@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { Spin } from "antd";
+import { Spin } from "dalton-ui";
 import manifest from "./manifest.json";
 const General = lazy(() => import("./demos/GeneralDemos"));
 const Inputs = lazy(() => import("./demos/InputDemos"));

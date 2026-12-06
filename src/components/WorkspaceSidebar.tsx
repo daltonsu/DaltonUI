@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Avatar, Dropdown, Menu } from "antd";
+import { Avatar, Dropdown, Menu } from "dalton-ui";
 import {
   AppstoreOutlined,
   BuildOutlined,

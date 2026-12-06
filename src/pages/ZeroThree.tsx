@@ -10,7 +10,7 @@ export default function ZeroThree() {
   const navigate = useNavigate();
   const [collapsed, setCollapsed] = useState(false);
   useEffect(() => {
-    document.title = "零三 · Dalton Styles";
+    document.title = "零三 · DaltUI";
   }, []);
   if (!workspaceLinks.some((item) => item.key === section)) {
     return <Navigate to="/examples/03" replace />;

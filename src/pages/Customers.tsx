@@ -20,8 +20,8 @@ import {
   Tabs,
   Tag,
   Timeline,
-} from "antd";
-import type { TableColumnsType } from "antd";
+} from "dalton-ui";
+import type { TableColumnsType } from "dalton-ui";
 import {
   DownloadOutlined,
   EditOutlined,
@@ -59,7 +59,7 @@ const optionalColumns = [
   { value: "city", label: "城市" },
 ];
 import { usePreferences } from "../app/Preferences";
-import { formatDate } from "../domain/date";
+import { formatDate } from "../lib/date";
 
 export default function Customers() {
   const {

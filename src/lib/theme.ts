@@ -1,5 +1,5 @@
 import { theme as antTheme, type ThemeConfig } from "antd";
-import { dateFormats, weekStartOptions, type DateFormat } from "../domain/date";
+import { dateFormats, weekStartOptions, type DateFormat } from "./date.js";
 export const themePresets = [
   {
     id: "clay",
@@ -217,7 +217,6 @@ export interface Preferences {
   weekStartsOn: (typeof weekStartOptions)[number];
   dateFormat: DateFormat;
 }
-export const preferencesKey = "dalton-styles:preferences:v1";
 export const defaultPreferences: Preferences = {
   themeId: "clay",
   radius: 6,
@@ -383,5 +382,52 @@ export function createTheme(
         siderBg: preset.navigation,
       },
     },
+  };
+}
+
+/** Build a DaltUI theme for use with a separate Ant Design ConfigProvider. */
+export function createDaltTheme(
+  preferences: Partial<Preferences> = {},
+): ThemeConfig {
+  const normalized = normalizePreferences(preferences);
+  return createTheme(normalized, normalized.reduceMotion);
+}
+
+/** Scoped CSS variables shared by the library provider and documentation site. */
+export function createThemeVariables(
+  preferences: Preferences,
+  activeTheme: ThemeConfig = createDaltTheme(preferences),
+): Record<string, string> {
+  const preset = themePresets.find((item) => item.id === preferences.themeId)!;
+  const appearance = appearancePalettes[preset.mode];
+  const tokens = antTheme.getDesignToken(activeTheme);
+  return {
+    "--theme-primary": tokens.colorPrimary,
+    "--theme-navigation": preset.navigation,
+    "--theme-navigation-accent": preset.navigationAccent,
+    "--theme-selected": preset.selected,
+    "--theme-ink":
+      preset.mode === "dark" ? preset.navigationAccent : preset.navigation,
+    ...Object.fromEntries(
+      Object.entries(appearance).map(([key, value]) => [
+        `--ui-${key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}`,
+        value,
+      ]),
+    ),
+    "--ui-text": tokens.colorText,
+    "--ui-layout": tokens.colorBgLayout,
+    "--ui-secondary": tokens.colorTextSecondary,
+    "--ui-muted": tokens.colorTextTertiary,
+    "--ui-surface": tokens.colorBgContainer,
+    "--ui-elevated": tokens.colorBgElevated,
+    "--ui-border": tokens.colorBorderSecondary,
+    "--ui-border-strong": tokens.colorBorder,
+    "--ui-error": tokens.colorError,
+    "--ui-on-accent": tokens.colorTextLightSolid,
+    "--theme-primary-soft":
+      "color-mix(in srgb, var(--theme-primary) 12%, var(--ui-surface))",
+    "--control-radius": `${tokens.borderRadius}px`,
+    "--panel-radius": `${tokens.borderRadius + 4}px`,
+    "--daltui-font-family": tokens.fontFamily,
   };
 }

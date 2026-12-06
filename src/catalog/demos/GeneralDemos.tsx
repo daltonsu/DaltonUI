@@ -17,7 +17,7 @@ import {
   Steps,
   Tabs,
   Typography,
-} from "antd";
+} from "dalton-ui";
 import {
   SearchOutlined,
   PlusOutlined,
@@ -138,7 +138,7 @@ export default function GeneralDemos({ id, variant: v }: DemoProps) {
         <Space wrap>
           <Button
             icon={<DownloadOutlined aria-hidden="true" />}
-            onClick={() => downloadText("dalton-styles.txt", "Dalton Styles")}
+            onClick={() => downloadText("dalton-styles.txt", "DaltUI")}
           >
             下载
           </Button>

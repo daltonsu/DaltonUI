@@ -1,4 +1,4 @@
-import { Button } from "antd";
+import { Button } from "dalton-ui";
 import { ArrowLeftOutlined, MenuOutlined } from "@ant-design/icons";
 import { Link } from "react-router-dom";
 import { Brand } from "./Brand";

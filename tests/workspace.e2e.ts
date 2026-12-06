@@ -208,7 +208,7 @@ test("首页零三入口只展示侧栏，支持菜单、折叠及返回", async
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBe(true);
-    await sidebar.getByRole("link", { name: "Dalton Styles 首页" }).click();
+    await sidebar.getByRole("link", { name: "DaltUI 首页" }).click();
     await expect(entry).toBeVisible();
   }
   expect(errors).toEqual([]);

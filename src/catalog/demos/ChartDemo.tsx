@@ -1,5 +1,11 @@
 import { useState } from "react";
-import { Button, Progress, Space, Table, Tooltip as AntTooltip } from "antd";
+import {
+  Button,
+  Progress,
+  Space,
+  Table,
+  Tooltip as AntTooltip,
+} from "dalton-ui";
 import {
   Area,
   AreaChart,

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { App, Button, Drawer, Empty, Input, Menu, Result } from "antd";
+import { App, Button, Drawer, Empty, Input, Menu, Result } from "dalton-ui";
 import {
   ArrowLeftOutlined,
   ArrowRightOutlined,
@@ -52,7 +52,7 @@ export default function Catalog() {
   );
   useEffect(() => {
     if (component) setOpenKeys([component.group]);
-    document.title = `${id === "standards" ? "设计规范" : (component?.label ?? "未找到组件")} · Dalton Styles`;
+    document.title = `${id === "standards" ? "设计规范" : (component?.label ?? "未找到组件")} · DaltUI`;
     setMobile(false);
   }, [id, component]);
   const copy = async (text: string) => {

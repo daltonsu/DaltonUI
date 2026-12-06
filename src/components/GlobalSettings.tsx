@@ -9,7 +9,7 @@ import {
   Select,
   Switch,
   Tag,
-} from "antd";
+} from "dalton-ui";
 import {
   ArrowRightOutlined,
   CheckOutlined,
@@ -24,14 +24,14 @@ import {
   appearancePalettes,
   themePresets,
   type CornerRadius,
-} from "../app/theme";
+} from "../lib/theme";
 import {
   dateFormats,
   formatDate,
   weekdays,
   weekStartOptions,
   type DateFormat,
-} from "../domain/date";
+} from "../lib/date";
 
 const dateOrderLabels: Record<DateFormat, string> = {
   "YYYY/MM/DD": "年/月/日",
